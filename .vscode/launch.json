@@ -1,0 +1,7 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "PadiScan (debug)", "request": "launch", "type": "dart" },
+    { "name": "PadiScan (release)", "request": "launch", "type": "dart", "flutterMode": "release" }
+  ]
+}

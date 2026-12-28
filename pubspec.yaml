@@ -1,0 +1,26 @@
+name: klasifikasi_padi
+description: "Implementasi Metode GLCM-SVM dan MobileNetV2 pada Aplikasi Android untuk Klasifikasi Penyakit Daun Padi"
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.11.0 <4.0.0"
+  flutter: ">=3.41.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  image_picker: ^1.2.3
+  image: ^4.8.0
+  tflite_flutter: ^0.12.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  # Seluruh folder didaftarkan: build tetap berhasil walau model belum ada.
+  assets:
+    - assets/

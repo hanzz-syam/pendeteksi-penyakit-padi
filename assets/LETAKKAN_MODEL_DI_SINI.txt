@@ -1,0 +1,5 @@
+Salin ke folder ini (nama harus persis):
+  - mobilenetv2_padi.tflite
+  - svm_params.json      (dibuat oleh colab/export_model.py)
+  - evaluation.json      (timpa file kosong dengan hasil Colab)
+Setelah itu hentikan aplikasi lalu jalankan ulang (hot reload tidak memuat aset baru).
