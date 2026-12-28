@@ -181,8 +181,6 @@ class _DetectionPageState extends State<DetectionPage> {
   Widget build(BuildContext context) {
     final glcm = _glcmResult;
     final cnn = _cnnResult;
-    final demo = widget.glcm.status == ModelStatus.demo ||
-        widget.cnn.status == ModelStatus.demo;
     final primary = (glcm != null && cnn != null)
         ? _pickPrimaryPrediction(glcm, cnn)
         : null;
@@ -245,33 +243,6 @@ class _DetectionPageState extends State<DetectionPage> {
                         child: ListView(
                           padding: const EdgeInsets.fromLTRB(16, 10, 16, 32),
                           children: [
-                            if (demo) ...[
-                              SoftCard(
-                                color: const Color(0xFFFFF4D8),
-                                opacity: 0.68,
-                                padding: const EdgeInsets.all(12),
-                                child: Row(
-                                  children: [
-                                    const Icon(Icons.science_outlined,
-                                        color: AppColors.amber, size: 20),
-                                    const SizedBox(width: 10),
-                                    Expanded(
-                                      child: Text(
-                                        widget.appState.tr(
-                                          'Mode demo aktif pada model yang belum tersedia di perangkat.',
-                                          'Demo mode active for models unavailable on this platform.',
-                                        ),
-                                        style: const TextStyle(
-                                          fontSize: 12.5,
-                                          color: AppColors.ink,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(height: 12),
-                            ],
                             PreviewCard(
                               imageBytes: _imageBytes,
                               busy: _stage != null,

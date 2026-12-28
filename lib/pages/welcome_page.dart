@@ -131,7 +131,7 @@ class WelcomePage extends StatelessWidget {
                                             fontSize: 28,
                                             height: 1.18,
                                             fontWeight: FontWeight.w800,
-                                            color: Color(0xFF15803D),
+                                            color: Color.fromARGB(255, 19, 53, 31),
                                             shadows: [
                                               Shadow(
                                                 color: Color(0xCCFFFFFF),

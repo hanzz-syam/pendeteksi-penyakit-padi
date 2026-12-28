@@ -13,6 +13,7 @@ dependencies:
   image_picker: ^1.2.3
   image: ^4.8.0
   tflite_flutter: ^0.12.1
+  curved_navigation_bar_pro: ^2.2.3
 
 dev_dependencies:
   flutter_test:

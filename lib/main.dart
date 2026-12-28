@@ -1,3 +1,4 @@
+import 'package:curved_navigation_bar_pro/curved_navigation_bar_pro.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -429,10 +430,33 @@ class _MainShellState extends State<_MainShell> {
                 ],
               ),
             ),
-            bottomNavigationBar: GlassNavBar(
-              selectedIndex: widget.tab,
-              onDestinationSelected: widget.onTabChanged,
-              items: navItems,
+            bottomNavigationBar: CurvedNavigationBarPro(
+              items: [
+                for (final item in navItems)
+                  CurvedNavigationItemPro(
+                    inactiveIcon: item.icon,
+                    activeIcon: item.selectedIcon,
+                    label: item.label,
+                    badgeText: item.badge,
+                    badgeColor: AppColors.emerald,
+                    badgeTextColor: Colors.white,
+                  ),
+              ],
+              currentIndex: widget.tab,
+              onTap: widget.onTabChanged,
+              // Animasi navigation bar
+              animationDuration: const Duration(milliseconds: 500),
+              animationCurve: Curves.easeInOutCubic,
+              // Tampilan
+              backgroundColor: Colors.white,
+              activeColor: AppColors.emerald,
+              fabColor: AppColors.emerald,
+              activeIconColor: Colors.white,
+              inactiveColor: AppColors.muted,
+              // Ukuran
+              barHeight: 85,
+              fabRadius: 28,
+              elevation: 12,
             ),
           ),
         );
