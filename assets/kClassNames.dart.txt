@@ -1,0 +1,6 @@
+const List<String> kClassNames = [
+  'Bacterial Leaf Blight',
+  'Leaf Blast',
+  'Brown Spot',
+  'Tungro',
+];

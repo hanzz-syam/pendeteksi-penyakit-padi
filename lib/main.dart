@@ -35,9 +35,6 @@ class _PadiAppState extends State<PadiApp> {
   final _appState = AppState();
   late final Future<void> _loading = Future.wait([_glcm.load(), _cnn.load()]);
 
-  bool _enteredMenu = false;
-  int _tab = 0;
-
   @override
   void dispose() {
     _cnn.dispose();
@@ -45,13 +42,50 @@ class _PadiAppState extends State<PadiApp> {
     super.dispose();
   }
 
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'PadiScan',
+      debugShowCheckedModeBanner: false,
+      theme: buildAppTheme(),
+      home: _AppRoot(
+        glcm: _glcm,
+        cnn: _cnn,
+        appState: _appState,
+        loading: _loading,
+      ),
+    );
+  }
+}
+
+class _AppRoot extends StatefulWidget {
+  const _AppRoot({
+    required this.glcm,
+    required this.cnn,
+    required this.appState,
+    required this.loading,
+  });
+
+  final GlcmSvmService glcm;
+  final MobileNetService cnn;
+  final AppState appState;
+  final Future<void> loading;
+
+  @override
+  State<_AppRoot> createState() => _AppRootState();
+}
+
+class _AppRootState extends State<_AppRoot> {
+  bool _enteredMenu = false;
+  int _tab = 0;
+
   void _openDetection(BuildContext context, {DetectionRecord? record}) {
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => DetectionPage(
-          glcm: _glcm,
-          cnn: _cnn,
-          appState: _appState,
+          glcm: widget.glcm,
+          cnn: widget.cnn,
+          appState: widget.appState,
           initialRecord: record,
         ),
       ),
@@ -67,41 +101,36 @@ class _PadiAppState extends State<PadiApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'PadiScan',
-      debugShowCheckedModeBanner: false,
-      theme: buildAppTheme(),
-      home: FutureBuilder(
-        future: _loading,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState != ConnectionState.done) {
-            return const LiquidBackground(
-              child: Scaffold(
-                body: Center(child: CircularProgressIndicator()),
-              ),
-            );
-          }
-          if (!_enteredMenu) {
-            return WelcomePage(
-              appState: _appState,
-              onStartDetection: () => _openDetection(context),
-              onOpenMenu: () => _enterMenuAtTab(0),
-              onOpenInfo: () => _enterMenuAtTab(2),
-              onOpenSettings: () => _enterMenuAtTab(3),
-            );
-          }
-          return _MainShell(
-            glcm: _glcm,
-            cnn: _cnn,
-            appState: _appState,
-            tab: _tab,
-            onTabChanged: (i) => setState(() => _tab = i),
-            onBackToWelcome: () => setState(() => _enteredMenu = false),
-            onOpenDetection: ({record}) =>
-                _openDetection(context, record: record),
+    return FutureBuilder(
+      future: widget.loading,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const LiquidBackground(
+            child: Scaffold(
+              body: Center(child: CircularProgressIndicator()),
+            ),
           );
-        },
-      ),
+        }
+        if (!_enteredMenu) {
+          return WelcomePage(
+            appState: widget.appState,
+            onStartDetection: () => _openDetection(context),
+            onOpenMenu: () => _enterMenuAtTab(0),
+            onOpenInfo: () => _enterMenuAtTab(2),
+            onOpenSettings: () => _enterMenuAtTab(3),
+          );
+        }
+        return _MainShell(
+          glcm: widget.glcm,
+          cnn: widget.cnn,
+          appState: widget.appState,
+          tab: _tab,
+          onTabChanged: (i) => setState(() => _tab = i),
+          onBackToWelcome: () => setState(() => _enteredMenu = false),
+          onOpenDetection: ({record}) =>
+              _openDetection(context, record: record),
+        );
+      },
     );
   }
 }
